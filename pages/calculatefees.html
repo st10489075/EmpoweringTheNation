@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculate The Fees</title>
+</head>
+<style>
+  
+        .course-item {
+            background-color: #eff6ff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .course-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button-back, .button-submit {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            transition: background-color 0.3s ease-in-out;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .button-back {
+            margin-top: 2rem;
+            background-color: #d1d5db;
+            color: #1f2937;
+        }
+        .button-back:hover {
+            background-color: #9ca3af;
+        }
+        .button-submit {
+            width: 100%;
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .button-submit:hover {
+            background-color: #1d4ed8;
+        }
+        .form-container {
+            padding: 1.5rem;
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+        .form-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .form-group {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+        .form-group input {
+            display: block;
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .course-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: #ffffff;
+            border-radius: 0.375rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .checkbox-label:hover {
+            background-color: #f3f4f6;
+        }
+        #fee-result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f0fdf4;
+            border: 1px solid #dcfce7;
+            color: #166534;
+            border-radius: 0.375rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        .fee-note {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        .error-note {
+            font-size: 0.875rem;
+            color: #ef4444;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        #contact-details strong {
+            color: #1e40af;
+        }
+</style>
+<body>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="./6monthSummary.html">6-Months Courses</a>
+        <a href="./6monthDetails.html">6-Months Details</a>
+        <a href="./6weekSummary.html">6-Weeks Courses</a>
+        <a href="./6weekDetails.html">6-Weeks Details</a>
+        <a href="./calculatefees.html">Calculate fees</a>
+        
+    </nav>
+
+  
+  
+
+    
+
+        </section>
+
+        <!-- Calculate Total Fees Section -->
+        <section id="calculate-fees" class="section-content section-hidden">
+            <h2>Calculate Total Fees</h2>
+            <form id="fees-form" class="form-container">
+                <div class="form-group">
+                    <div>
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div>
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <h3 style="margin-bottom: 0.75rem;">Select Courses:</h3>
+                    <div class="course-grid">
+                        <!-- Six-Month Courses -->
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="First Aid" data-price="1500">
+                            <span>First Aid (R1500)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="Sewing" data-price="1500">
+                            <span>Sewing (R1500)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="Landscaping" data-price="1500">
+                            <span>Landscaping (R1500)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="Life Skills" data-price="1500">
+                            <span>Life Skills (R1500)</span>
+                        </label>
+                        <!-- Short Week Courses -->
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="Child Minding" data-price="750">
+                            <span>Child Minding (R750)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="Cooking" data-price="750">
+                            <span>Cooking (R750)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="course" value="Garden Maintenance" data-price="750">
+                            <span>Garden Maintenance (R750)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" onclick="calculateFees()" class="button-submit" style="margin-top: 1.5rem;">
+                    Calculate Total Fees
+                </button>
+
+                <div id="fee-result" class="section-hidden">
+                    <!-- Calculation result will be displayed here -->
+                </div>
+               
+            </form>
+            <button class="button-back" onclick="goBack()">Back</button>
+        </section>
+
+        <!-- Contact Details Section -->
+        <section id="contact-details" class="section-content section-hidden">
+            <h2>Contact Details</h2>
+            <div style="margin-top: 1rem;">
+                <p><strong>Phone:</strong> +27 11 123 4567 </p>
+                <p style="margin-top: 0.5rem;"><strong>Email:</strong> info@empoweringthenation.co.za (Placeholder)</p>
+                <h3 style="margin-top: 1rem;">Our Venue in Johannesburg:</h3>
+                <ul class="list-disc">
+                    <li><strong>Venue :</strong> 123 Main Street, Johannesburg CBD</li>
+                    
+                </ul>
+            </div>
+         
+            <button class="button-back" onclick="goBack()">Back</button>
+        </section>
+
+    </div>
+
+    <script>
+        // Store the history of visited sections to enable 'Back' functionality
+        let sectionHistory = ['home'];
+
+        // Function to show a specific section and hide others
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            document.getElementById(sectionId).classList.remove('section-hidden');
+
+            // Update history, avoiding duplicates if navigating to the current section
+            if (sectionHistory[sectionHistory.length - 1] !== sectionId) {
+                sectionHistory.push(sectionId);
+            }
+        }
+
+        // Function to go back to the previous section
+        function goBack() {
+            if (sectionHistory.length > 1) {
+                sectionHistory.pop(); // Remove current section
+                const previousSectionId = sectionHistory[sectionHistory.length - 1];
+                showSection(previousSectionId);
+            } else {
+                // If no history, just go to home or show a message
+                showSection('home');
+            }
+        }
+
+        // Function to calculate fees
+        function calculateFees() {
+            const form = document.getElementById('fees-form');
+            const selectedCourses = form.querySelectorAll('input[name="course"]:checked');
+            const feeResultDiv = document.getElementById('fee-result');
+
+            if (selectedCourses.length === 0) {
+                feeResultDiv.classList.remove('section-hidden');
+                feeResultDiv.style.backgroundColor = '#fef2f2';
+                feeResultDiv.style.border = '1px solid #fecaca';
+                feeResultDiv.style.color = '#b91c1c';
+                feeResultDiv.textContent = 'Please select at least one course.';
+                return;
+            }
+
+            let totalBasePrice = 0;
+            selectedCourses.forEach(course => {
+                totalBasePrice += parseFloat(course.dataset.price);
+            });
+
+            let discountPercentage = 0;
+            const numCourses = selectedCourses.length;
+
+            if (numCourses === 2) {
+                discountPercentage = 0.05; // 5%
+            } else if (numCourses === 3) {
+                discountPercentage = 0.10; // 10%
+            } else if (numCourses > 3) {
+                discountPercentage = 0.15; // 15%
+            }
+
+            const discountAmount = totalBasePrice * discountPercentage;
+            const priceAfterDiscount = totalBasePrice - discountAmount;
+            const vatAmount = priceAfterDiscount * 0.15; // 15% VAT
+            const finalTotal = priceAfterDiscount + vatAmount;
+
+            feeResultDiv.classList.remove('section-hidden');
+            feeResultDiv.style.backgroundColor = '#f0fdf4';
+            feeResultDiv.style.border = '1px solid #dcfce7';
+            feeResultDiv.style.color = '#166534';
+            feeResultDiv.innerHTML = `
+                <p>Selected Courses: ${numCourses}</p>
+                <p>Base Price: R${totalBasePrice.toFixed(2)}</p>
+                <p>Discount (${(discountPercentage * 100).toFixed(0)}%): R${discountAmount.toFixed(2)}</p>
+                <p>Price After Discount: R${priceAfterDiscount.toFixed(2)}</p>
+                <p>VAT (15%): R${vatAmount.toFixed(2)}</p>
+                <p style="font-size: 1.5rem; font-weight: bold; margin-top: 0.5rem;">Total Quoted Fee: R${finalTotal.toFixed(2)}</p>
+            `;
+        }
+
+        // Initialize the page to show the home section
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+    </script>
+  
+</body>
+</html>
